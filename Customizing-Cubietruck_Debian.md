@@ -1,4 +1,4 @@
-[Cubietruck Debian](https://github.com/igorpecovnik/Cubietruck-Debian/) is a customized version of Debian for the Cubietruck. 
+[Cubietruck Debian](https://github.com/igorpecovnik/Cubietruck-Debian/) is a customized version of Debian for the Cubietruck created by [Igor Pečovnik](http://www.igorpecovnik.com/). See also, [Cubian](http://cubian.org), a similar (and possibly more viable since it may have more people behind it) project. 
 
 It is not necessary to rebuild a Cubietruck_Debian image to do simple customizations like adding and modifying config files. Just do the following (in Linux):
 
