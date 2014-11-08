@@ -21,4 +21,4 @@ $ sudo mount /dev/loop0 mnt
 You should now be able to modify the filesystem in `mnt/`. When you are finished, just `sudo umount mnt` and then write the image to an SD card with `dd bs=1M if=Cubietruck_Debian_2.8_wheezy.raw of=/dev/NAME_OF_SD_CARD`
 
 ## Notes
-* It may be able to use the build script in this project's repo to create an Ubuntu-based image. See [this issue](https://github.com/igorpecovnik/Cubietruck-Debian/issues/25) for details.
+* It may be possible to use the build script in this project's repo to create an Ubuntu-based image. See [this issue](https://github.com/igorpecovnik/Cubietruck-Debian/issues/25) for details.
