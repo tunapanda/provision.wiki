@@ -7,6 +7,9 @@ The idea here is to set up a linux box that can act as a WAP/gateway with option
   * ..and also for having a switch we can flip to not bother with this step if we know there's no Internet
 1. A default catch-all page if all else fails
 
+## Discussion
+[This issue](https://github.com/tunapanda/provision/issues/20) is being used to track work on this project. Please feel free to leave comments and suggestions there. 
+
 ## References
 My hope is that this can be done using a combination of iptables and nginx.
 
