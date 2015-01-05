@@ -42,7 +42,7 @@ Log in as root (or log in as another user and run `sudo -i`). Just using sudo is
 ```
 export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"
 export PROVISION_CORE_VERSION="lng"
-wget -O - https://github.com/usernamenumber/provision/blob/lng/scripts/bootstrap.sh | bash
+wget -O - https://raw.githubusercontent.com/usernamenumber/provision/lng/scripts/bootstrap.sh | bash
 ```
 
 # Customizing 
