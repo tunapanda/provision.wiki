@@ -7,7 +7,7 @@ There are four ways in which the provisioning system might be used:
 
 * Deploying to a vagrant-based VM
   * Best for development and testing, unless you need a non-x86 architecture
-* Deploying to a cubietruck
+* Deploying to a [cubietruck](http://www.amazon.com/Cubieboard3-allwinner-Dual-core-Cortex-A7-Single-board/dp/B00KOUGQ90/ref=sr_1_1?ie=UTF8&qid=1420446446&sr=8-1&keywords=cubietruck)
   * x2go default for deployments to locations with no existing hardware, or power/space limitations
 * Deploying to a commodity PC
   * Tunapanda default for deployments to locations that already have hardware
