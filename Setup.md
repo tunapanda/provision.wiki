@@ -4,7 +4,11 @@
 
 ## Overview 
 There are four ways in which the provisioning system might be used:
-blah blah
+
+* Deploying to a vagrant-based VM
+* Deploying to a cubietruck
+* Deploying to a commodity PC
+* Refreshing/reloading the config after deployment
 
 ## Deploying to a vagrant VM:
 
