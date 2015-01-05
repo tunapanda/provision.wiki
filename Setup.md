@@ -40,6 +40,7 @@ edX requires several modifications to work on ARM. Thanks mainly to the hard wor
 ## Deploying to a commodity PC
 Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
 ```
+sudo -i
 export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"
 export PROVISION_CORE_VERSION="cubie_vagrant"
 cd /tmp
