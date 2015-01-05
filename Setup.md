@@ -6,9 +6,14 @@
 There are four ways in which the provisioning system might be used:
 
 * Deploying to a vagrant-based VM
+  * Best for development and testing, unless you need a non-x86 architecture
 * Deploying to a cubietruck
+  * x2go default for deployments to locations with no existing hardware, or power/space limitations
 * Deploying to a commodity PC
+  * Tunapanda default for deployments to locations that already have hardware
 * Refreshing/reloading the config after deployment
+  * Applies to all of the above methods
+  * [bootstrap.sh](https://github.com/usernamenumber/provision/blob/lng/scripts/bootstrap.sh) is run from /etc/rc.local at every boot (but skips most tasks if not net connection is detected)
 
 ## Deploying to a vagrant VM:
 
