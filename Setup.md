@@ -38,11 +38,12 @@ edX requires several modifications to work on ARM. Thanks mainly to the hard wor
 1. Follow the "commodity PC" instructions below...
 
 ## Deploying to a commodity PC
-
-1. Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
-1. `export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"`
-1. `export PROVISION_CORE_VERSION="lng"`
-1. `wget -O - https://github.com/usernamenumber/provision/blob/lng/scripts/bootstrap.sh | bash`
+Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
+```
+export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"`
+export PROVISION_CORE_VERSION="lng"`
+wget -O - https://github.com/usernamenumber/provision/blob/lng/scripts/bootstrap.sh | bash
+```
 
 # Customizing 
 First, a very brief overview of Ansible, the system we use to configure systems during deployment. You will need to understand at least three concepts: roles, playbooks, and profiles (roles and playbooks are ansible terms, profiles are specific to this provisioning system).
