@@ -1,5 +1,3 @@
-***NOTE:***  *Some of this describes how deployment should work in the future, not how it currently works. Many of the links do not go to the master branch/repo, since much of this work has not yet been checked in. Once everything is in place the links will be updated and these instructions will probably go to the main README*
-
 # Deployment 
 
 ## Overview 
