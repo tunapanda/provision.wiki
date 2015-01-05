@@ -1,4 +1,4 @@
-*** NOTE: Some of this describes how deployment *should* work in the future, not how it currently works. Many of the links do not go to the master branch/repo, since much of this work has not yet been checked in. Once everything is in place the links will be updated and these instructions will probably go to the main README ***
+***NOTE:***  *Some of this describes how deployment should work in the future, not how it currently works. Many of the links do not go to the master branch/repo, since much of this work has not yet been checked in. Once everything is in place the links will be updated and these instructions will probably go to the main README*
 
 # Deployment 
 
@@ -11,6 +11,11 @@ blah blah
 1. `git clone --recursive -b lng https://github.com/usernamenumber/provision`
 1. `cd provision`
 1. `vagrant up`
+1. To access the system, either:
+  * `vagrant ssh` (CLI only, no password required)
+  * A new VirtualBox window should appear during deployment. You can log in there with username `teacher` and password `Tunapanda2`. If you installed the GUI (see 'customization' below), you will have full desktop access here. 
+
+*An important note about vagrant deployments:*  Normally, the deployment process clones the provision git repo into `/usr/local/tunapanda/provision`. In this case, you've already cloned the repo on your host system, so we can just use that. The `Vagrantfile` that controls the VM's behavior mounts the directory where you cloned the repo on your host as `/usr/local/tunapanda/provision` on the VM. This is why VM-based deployments can be very convenient for development. Just modify stuff in the repo and run `vagrant provision` to apply your changes.
 
 ## Deploying to a cubietruck
 edX requires several modifications to work on ARM. Thanks mainly to the hard work of Arturo Samanez, we have a prebuilt image of Lubuntu 13 with edX pre-installed.  You will need to begin by using it to create an SD card from which to boot the cubie. 
@@ -34,3 +39,22 @@ edX requires several modifications to work on ARM. Thanks mainly to the hard wor
 1. `export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"`
 1. `export PROVISION_CORE_VERSION="lng"`
 1. `wget -O - https://github.com/usernamenumber/provision/blob/lng/scripts/bootstrap.sh | bash`
+
+# Customizing 
+First, a very brief overview of Ansible, the system we use to configure systems during deployment. You will need to understand at least three concepts: roles, playbooks, and profiles (roles and playbooks are ansible terms, profiles are specific to this provisioning system).
+
+* A **role** describes how to deploy a specific service or machine type. Most of the roles we use can be found in `playbooks/roles/`. Well-written roles use variables instead of hard-coded values so their behavior can be customized without re-writing the role. Variables can be overridden in...
+* A **playbook** describes a set of roles to load and (optionally) custom values for variables that control what they do. 
+* A **profile** is a playbook that describes the default configuration of a particular server type (e.g. a cubietruck). You can all the available profiles in `playbooks/profiles/`
+
+Normally, the best profile is automatically chosen based on hardware architecture, etc, but if you want to (and you know what you're doing!), you can fine-tune things with a special profile called `custom`. 
+
+Almost every role has a variable called `role_name__enabled` (note the double-underscore), which is usually set to `false`. You can customize your deployment by modifying these settings and more while using the `custom` profile. 
+
+The command below will create a config file with all available settings set to their default values, which might be helpful. 
+
+```
+(echo "---" ; echo "roles = [ custom ]"; echo "vars:" ; for r in $(ls playbooks/roles/) ; do echo "" ; echo "  ## $r role" ; cat playbooks/roles/$r/defaults/main.yml | grep -v '^---' | grep -v '^[[:space:]]*$' | sed 's,^,  ,'; done) > localconfig.yml
+```
+
+When you've made your changes, simply run `vagrant provision` if you are using vagrant, or run `/usr/local/tunapanda/provision/scripts/bootstrap.sh` on other systems. 
