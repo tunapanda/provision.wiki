@@ -90,6 +90,9 @@ server {
 ```
 
 ## Start everything up!
-1. sudo /usr/local/tunapanda/data/swag/gunicorn_start &
-1. sudo service nginx restart
-1. Open site's IP in a browser
+*Note that sudo is used, so gunicorn/django run as root, which means authentication works! This is still maybe not best long-term, but for now it's something!*
+```
+sudo /usr/local/tunapanda/data/swag/gunicorn_start &
+sudo service nginx restart
+Open site's IP in a browser
+```
