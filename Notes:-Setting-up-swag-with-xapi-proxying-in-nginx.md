@@ -21,7 +21,7 @@ deactivate
 mkdir -p ../nginx/static/ 
 echo "STATIC_ROOT = '/usr/local/tunapanda/data/nginx/static'" >> src/swag_devsite/settings.py
 src/manage.py syncdb --noinput
-src/manage.py collectstatic --noinput
+src/manage.py collectstatic -l --noinput
 ```
 
 ## /usr/local/tunapanda/data/swag/gunicorn_start.sh
