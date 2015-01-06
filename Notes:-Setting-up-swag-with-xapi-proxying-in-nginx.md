@@ -1,6 +1,7 @@
 (untested!) notes on how to set up django+swag+nginx, until I can get it all automated with Ansible. 
 
 ## References:
+* http://nginx.com/resources/admin-guide/reverse-proxy/
 * http://goodcode.io/blog/django-nginx-gunicorn/
 
 ## django+swag code and dependencies
