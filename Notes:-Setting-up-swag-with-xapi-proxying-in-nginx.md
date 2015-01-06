@@ -1,7 +1,5 @@
 (untested!) notes on how to set up django+swag+nginx, until I can get it all automated with Ansible. 
 
-**Note:** This configuration will still produce javascript errors until [this pull request](https://github.com/tunapanda/swagmap/pull/8) is merged. As a temporary workaround, edit `swag/settings.py` and set `XAPI_URL` to a full URL including your server's IP. 
-
 ## References:
 * http://nginx.com/resources/admin-guide/reverse-proxy/
 * http://goodcode.io/blog/django-nginx-gunicorn/
@@ -17,6 +15,8 @@ git clone --recursive https://github.com/usernamenumber/swagmaps src
 pip install -r src/requirements.txt
 deactivate
 ```
+
+**Note:** This configuration will still produce javascript errors until [this pull request](https://github.com/tunapanda/swagmap/pull/8) is merged. As a temporary workaround, edit `src/swag/settings.py` and set `XAPI_URL` to a full URL like `http://your_server/xapi`. 
 
 ## DB setup and for static files
 *This assumes you are still in /usr/local/tunapanda/data/swag*
