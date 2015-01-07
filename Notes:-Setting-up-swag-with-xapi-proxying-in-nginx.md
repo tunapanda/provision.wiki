@@ -18,7 +18,7 @@ deactivate
 
 **Note:** This configuration will still produce javascript errors until [this pull request](https://github.com/tunapanda/swagmap/pull/8) is merged. As a temporary workaround, edit `src/swag/settings.py` and set `XAPI_URL` to a full URL like `http://your_server/xapi`. 
 
-## DB setup and for static files
+## DB setup and storage for static files
 *This assumes you are still in /usr/local/tunapanda/data/swag*
 ```
 mkdir -p ../nginx/static/ 
