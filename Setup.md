@@ -57,9 +57,8 @@ First, a very brief overview of Ansible, the system we use to configure systems 
 
 * A **role** describes how to deploy a specific service or machine type. Most of the roles we use can be found in `playbooks/roles/`. Well-written roles use variables instead of hard-coded values so their behavior can be customized without re-writing the role. Variables can be overridden in...
 * A **playbook** describes a set of roles to load and (optionally) custom values for variables that control what they do. 
-* A **profile** is a playbook that describes the default configuration of a particular server type (e.g. a cubietruck). You can all the available profiles in `playbooks/profiles/`
 
-Normally, the best profile is automatically chosen based on hardware architecture, etc, but if you want to (and you know what you're doing!), you can fine-tune things with a special profile called `custom`, and the `localconfig.yml` file. Note that this file does not exist by default, but you can create one using `localconfig.sample.yml` as a template, or using the following command, which will create a config file with all available settings set to their default values:
+Normally, the best profile is automatically chosen based on hardware architecture, etc, but if you want to (and you know what you're doing!), you can fine-tune things with a special profile called `custom`, and the `localconfig.yml` file. Note that this file does not exist by default, but you can create one using `localconfig.yml.sample` as a template, or using the following command, which will create a config file with all available settings set to their default values:
 
 ```
 (echo "---" ; echo "roles = [ custom ]"; echo "vars:" ; for r in $(ls playbooks/roles/) ; do echo "" ; echo "  ## $r role" ; cat playbooks/roles/$r/defaults/main.yml | grep -v '^---' | grep -v '^[[:space:]]*$' | sed 's,^,  ,'; done) > localconfig.yml
