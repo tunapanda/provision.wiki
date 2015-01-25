@@ -45,7 +45,7 @@ Log in as root (or log in as another user and run `sudo -i`). Just using sudo is
 ```
 sudo -i
 export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"
-export PROVISION_CORE_VERSION="cubie_vagrant"
+export PROVISION_CORE_VERSION="lng"
 cd /tmp
 wget https://raw.githubusercontent.com/usernamenumber/provision/lng/scripts/bootstrap.sh
 bash bootstrap.sh  # add -x if troubleshooting
