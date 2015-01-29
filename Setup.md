@@ -17,6 +17,7 @@ There are four ways in which the provisioning system might be used:
 
 1. Install [vagrant](https://www.vagrantup.com/) and [virtualbox](https://www.virtualbox.org/)
 1. `git clone --recursive -b lng https://github.com/usernamenumber/provision`
+  * **Note:** The `--recursive` is essential!
 1. `cd provision`
 1. `vagrant up`
 1. To access the system, either:
