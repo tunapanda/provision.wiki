@@ -16,7 +16,7 @@ There are four ways in which the provisioning system might be used:
 ## Deploying to a vagrant VM:
 
 1. Install [vagrant](https://www.vagrantup.com/) and [virtualbox](https://www.virtualbox.org/)
-1. `git clone --recursive -b lng https://github.com/usernamenumber/provision`
+1. `git clone --recursive https://github.com/tunapanda/provision`
   * **Note:** The `--recursive` is essential!
 1. `cd provision`
 1. `vagrant up`
@@ -46,10 +46,8 @@ edX requires several modifications to work on ARM. Thanks mainly to the hard wor
 Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
 ```
 sudo -i
-export PROVISION_CORE_REPO="https://github.com/usernamenumber/provision"
-export PROVISION_CORE_VERSION="lng"
 cd /tmp
-wget https://raw.githubusercontent.com/usernamenumber/provision/lng/scripts/bootstrap.sh
+https://github.com/tunapanda/provision/blob/master/scripts/bootstrap.sh
 bash bootstrap.sh  # add -x if troubleshooting
 
 ```
