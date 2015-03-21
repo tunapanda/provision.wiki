@@ -42,6 +42,7 @@ edX requires several modifications to work on ARM. Thanks mainly to the hard wor
 1. `apt-get install -y openssh-server`
 1. Follow the "commodity PC" instructions below to install and run the provisioning system. It will automatically use a cubietruck-specific profile if it detects an ARM architecture
 1. To have enough space to actually host content, install a SATA hard disk and follow [these instructions](https://github.com/tunapanda/provision/wiki/Setting-up-an-external-data-drive)
+
 ## Deploying to a commodity PC
 Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
 ```
