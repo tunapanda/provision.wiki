@@ -40,8 +40,15 @@ edX requires several modifications to work on ARM. Thanks mainly to the hard wor
   * sshd is not installed by default in this image (yes, we should fix that), so you will need to connect it to a keyboard and monitor the first time you use it.
   * It should boot directly to a root prompt
 1. `apt-get install -y openssh-server`
-1. Follow the "commodity PC" instructions below to install and run the provisioning system. It will automatically use a cubietruck-specific profile if it detects an ARM architecture
-1. To have enough space to actually host content, install a SATA hard disk and follow [these instructions](https://github.com/tunapanda/provision/wiki/Setting-up-an-external-data-drive)
+1. If your cubietruck has a SATA drive in it, do the following:
+  1. Identify the device name of the disk. 
+    * `fdisk -l` can help with this
+    * On a cubietruck, if you are booted from an SD card the hard disk should always be `/dev/sdb`
+  1. **BE SURE YOU GOT THE RIGHT DEVICE NAME!** The next step will destroy everything on it.
+  1. Format the disk and apply a label to identify it:
+    * `mkfs.ext4 -L TUNAPANDA_DATA /dev/sdX`  (replace `X` with the correct device name)
+1. Follow the [Commodity PC instructions](#deploying-to-a-commodity-pc) below to install and run the provisioning system. It will automatically use a cubietruck-specific profile if it detects an ARM architecture
+1. If your cubietruck does not have a SATA drive, you will not have enough space for much content. When you have installed a drive, you can follow [these instructions](https://github.com/tunapanda/provision/wiki/Setting-up-an-external-data-drive) to set it up.
 
 ## Deploying to a commodity PC
 Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
