@@ -5,10 +5,10 @@ So, to add a new hard disk that the system will know how to use, do the followin
 1. Connect the disk to the device, boot it up, and log in as root (or run `sudo -i`)
 1. Identify the device name of the disk. 
   * `fdisk -l` can help with this
-  * On a cubietruck, if you are booted from an SD card the hard disk should always be `/dev/sdb`
+  * On a cubietruck, if you are booted from an SD card the hard disk should always be `/dev/sda`, and it should have one partition called `/dev/sda1`
 1. **BE SURE YOU GOT THE RIGHT DEVICE NAME!** The next step will destroy everything on it.
 1. Format the disk and apply a label to identify it:
-  * `mkfs.ext4 -L TUNAPANDA_DATA /dev/sdX`  (replace `X` with the correct device name)
+  * `mkfs.ext4 -L TUNAPANDA_DATA /dev/sdX1`  (replace `X` with the correct device name)
 1. Mount the disk in a temporary location and move any existing data to it
   * `mount LABEL=TUNAPANDA_DATA /mnt`  
   * `mv /usr/local/tunapanda/data/* /mnt/`
