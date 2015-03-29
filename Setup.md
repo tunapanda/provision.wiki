@@ -69,7 +69,7 @@ First, a very brief overview of Ansible, the system we use to configure systems 
 Normally, the best profile is automatically chosen based on hardware architecture, etc, but if you want to (and you know what you're doing!), you can fine-tune things with a special profile called `custom`, and the `localconfig.yml` file. Note that this file does not exist by default, but you can create one using `localconfig.yml.sample` as a template, or using the following command, which will create a config file with all available settings set to their default values:
 
 ```
-(echo "---" ; echo "roles = [ custom ]"; echo "vars:" ; for r in $(ls playbooks/roles/) ; do echo "" ; echo "  ## $r role" ; cat playbooks/roles/$r/defaults/main.yml | grep -v '^---' | grep -v '^[[:space:]]*$' | sed 's,^,  ,'; done) > localconfig.yml
+(echo "---" ; echo "groups: [ custom ]"; echo "vars:" ; for r in $(ls playbooks/roles/) ; do echo "" ; echo "  ## $r role" ; cat playbooks/roles/$r/defaults/main.yml | grep -v '^---' | grep -v '^[[:space:]]*$' | sed 's,^,  ,'; done) > localconfig.yml
 ```
 
 Almost every role has a variable called `role_name__enabled` (note the double-underscore), which is usually set to `false`. For many customizations you will only need to change these settings, and can ignore the others.
