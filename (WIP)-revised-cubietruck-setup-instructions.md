@@ -1,9 +1,11 @@
 1. Download image
 1. Burn image
 1. Boot image
-1. Log in as root
+1. Log in as `root` with the password `x2go`
+1. `passwd`  # Change the root password!
 1. `mkdir -p /usr/local/tunapanda`
 1. git clone -b usernamenumber/ubercubie https://github.com/tunapanda/provision
+  * Once this has been tested more I'll merge it into the default branch, but for now the `-b usernamenumber/ubercubie` is required!
 1. `cd provision`
 1. `cp localconfig.yml.sample localconfig.yml`
 1. Edit that file, set site and instance names
