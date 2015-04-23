@@ -1,4 +1,5 @@
-***Important!*** There is a problem that needs to be solved before the instructions below will work. I got everything working on my cubietruck and created a tarball of the filesystem, hoping I could automate the process of applying a bootloader to an SD, partitioning it, and populating the filesystem with that tarball. However, for reasons I have not yet figured out, the result is never bootable, even when I try adapting the [iLearner x2go scripts](https://github.com/iLearner/x2go/tree/edx_Lubuntu-13), which normally create a bootable SD, to use the alternate root-fs tarball. 
+# Important!
+There is a problem that needs to be solved before the instructions below will work. I got everything working on my cubietruck and created a tarball of the filesystem, hoping I could automate the process of applying a bootloader to an SD, partitioning it, and populating the filesystem with that tarball. However, for reasons I have not yet figured out, the result is never bootable, even when I try adapting the [iLearner x2go scripts](https://github.com/iLearner/x2go/tree/edx_Lubuntu-13), which normally create a bootable SD, to use the alternate root-fs tarball. 
 
 Another approach that might work is to build an SD image with [Cubietruck Debian](https://github.com/igorpecovnik/Cubietruck-Debian) (edit build.sh to make it install Trusty instead), mount it, replace the root fs with the contents of the tarball, and then write it to an SD. Unfortunately for some reason, maybe because I'm using cheap micro->regular SD adapters (and sometimes a USB adapter on top of that to make it usable in a Linux VM), it takes my system literally hours to write an image to the SD, so testing is going very, very slowly. 
 
@@ -8,6 +9,7 @@ Anyway, here are some bits and pieces that may help someone sort this out if the
 * [My attempt at automating the SD-imaging process](https://gist.github.com/usernamenumber/e7de2608545a9482d342) -- Not working, but maybe it will give someone else ideas.
 * [Raw SD image generated with Cubietruck Debian (15G)](http://geekdome.net/x2go/cubietruck_trusty_edx/cubietruck_trusty_edx.raw). Doesn't have the latest stuff on it, so the root fs would need to be replaced with the contents of the tarball.
 
+# Steps
 1. If possible plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
 1. Boot the cubietruck from the x2go initial setup image image
 1. Wait about a minute, and you should see a wireless access point called x2go appear. 
