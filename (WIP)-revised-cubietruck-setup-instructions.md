@@ -1,41 +1,61 @@
-# Important!
-There is a problem that needs to be solved before the instructions below will work. I got everything working on my cubietruck and created a tarball of the filesystem, hoping I could automate the process of applying a bootloader to an SD, partitioning it, and populating the filesystem with that tarball. However, for reasons I have not yet figured out, the result is never bootable, even when I try adapting the [iLearner x2go scripts](https://github.com/iLearner/x2go/tree/edx_Lubuntu-13), which normally create a bootable SD, to use the alternate root-fs tarball. 
+# Initial Setup (without edX)
+Setup will be a bit more convenient, and include the edX LMS and course creation studio (but no pre-installed course) if you follow the ***"(with edX)"*** instructions below. However, they haven't been tested as thoroughly, and the disk image they use might not work. Follow these instructions if you definitely don't need edX, or if the other instructions don't work for you. 
 
-Another approach that might work is to build an SD image with [Cubietruck Debian](https://github.com/igorpecovnik/Cubietruck-Debian) (edit build.sh to make it install Trusty instead), mount it, replace the root fs with the contents of the tarball, and then write it to an SD. Unfortunately for some reason, maybe because I'm using cheap micro->regular SD adapters (and sometimes a USB adapter on top of that to make it usable in a Linux VM), it takes my system literally hours to write an image to the SD, so testing is going very, very slowly. 
+1. Download a pre-built image of Igor Pecovnik's excellent [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro
+  * `wget http://mirror.igorpecovnik.com/Cubietruck_Ubuntu_3.5_trusty_3.4.106.zip`
+1. Unzip the image and write it to your SD card
+  * `unzip Cubietruck_Ubuntu_3.5_trusty_3.4.106.zip Cubietruck_Ubuntu_3.5_trusty_3.4.106.raw`
+  * `dd if=Cubietruck_Ubuntu_3.5_trusty_3.4.106.raw of=/dev/sdX`
+    * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure. 
+1. Connect your cubie to a wired Internet connection.
+1. Boot your cubie from the SD. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot. 
+1. Log in as root with the password `1234`. You will have to change the password after your first login.
+1. Continue to the **Provisioning** instructions below. 
 
-Anyway, here are some bits and pieces that may help someone sort this out if they can work on it before I am able to again:
-
-* [tarball of everything that should go on the starting filesystem of a machine ready for deployment](http://geekdome.net/x2go/cubietruck_trusty_edx/rootfs.tar.bz2)
-* [My attempt at automating the SD-imaging process](https://gist.github.com/usernamenumber/e7de2608545a9482d342) -- Not working, but maybe it will give someone else ideas.
-* [Raw SD image generated with Cubietruck Debian (15G)](http://geekdome.net/x2go/cubietruck_trusty_edx/cubietruck_trusty_edx.raw). Doesn't have the latest stuff on it, so the root fs would need to be replaced with the contents of the tarball.
-
-# Steps
-1. If possible plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
-1. Boot the cubietruck from the x2go initial setup image image
-1. Wait about a minute, and you should see a wireless access point called x2go appear. 
+# Initial Setup (with edX)
+1. Download a compressed disk image of Cubietruck Debian, customized by adding edX and some basic x2go setup.
+  * `wget ...`  ***TODO:*** *the image is still (very slowly) uploading, so these instructions won't be viable until it finished and I can update them with a real link.* 
+1. Write the image to your SD card
+  * bzcat x2go_edx.img.bz2 | dd bs=4096 of=/dev/sdX
+    * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure.
+1. If possible, plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
+1. Boot the cubietruck from the SD card. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot, *but* you don't even need video because...
+1. When the cubie finishes booting, you should see a wireless access point called `x2go` appear. 
 1. Connect to the x2go wifi network. This will not give you access to the Internet, but you can...
 1. ssh to `root@10.0.0.1` with the password `x2go`
-1. `passwd`  
-  * Change the root password!
-1. `cd /usr/local/tunapanda/provision`
-1. `cp localconfig.yml.sample localconfig.yml`
-1. Edit that file, set site and instance names
-1. `pip install 'ansible>1.6'
-  * Some versions of Ubuntu come with a broken version of Ansible. :(
-1. `scripts/bootstrap.sh`
+1. Change the root password!
+  * `passwd`  
+1. Continue to the **Provisioning** instructions below. 
 
-When this completes, you should now be able to access the x2go web portal at IP `http://10.0.0.1` or `http://$instance.$site.x2go.co`, based on the settings you put in `localconfig.yml`.  *If things don't seem to be working, try rebooting*. It shouldn't be required, but I've seen instances where it has helped. 
+# Provisioning
+1. Install some packages you are going to need
+  * `apt-get install -y git`
+  * `pip install 'ansible>1.6'`
+1. Clone the tunapanda provisioning repo
+  * `mkdir -p /usr/local/tunapanda`
+  * cd /usr/loca/tunapanda/
+  * `git clone https://github.com/tunapanda/provision`
+  * cd provision/
+1. Create a custom configuration file
+  * cp localconfig.yml.sample localconfig.yml
+  * Edit `localconfig.yml` and do the following in the `vars:` section
+    * Set `provision__site` and `provision__locations`, as described in the comments 
+    * Set `edx_portal__enabled: false` 
+1. Provision your cubietruck!
+  * scripts/bootstrap.sh
 
-***You're not quite done yet!***
+# Not quite finished yet!!
+When this completes, you should now be able to access the x2go web portal at IP http://10.0.0.1 or http://$instance.$site.x2go.co, based on the settings you put in `localconfig.yml`. If things don't seem to be working, try rebooting. It shouldn't be required, but I've seen instances where it has helped.
 
 There are a couple of post-setup configuration tasks you should still do:
 
-1. The provisioning process starts a set of rsync jobs to download the portal module content (wikipedia, etc). If you reboot, this may be interrupted and not start again until midnight, when the next time the cron job that starts the rsyncs runs. You can manually resume the process by running the scripts in /usr/local/tunapanda/data/datasync_rsync/... manually (as root).
-  * You can also download the module content as a tarball [here](http://geekdome.net/x2go/cubietruck_trusty_edx/portal_modules.tar.bz2) if you prefer. Expand it into `/usr/local/tunapanda/data/portal_modules/`. 
-1. The portal modules use a search service called rsphider. This tool is not the easiest to configure, and takes a *long* time to index everything, so I made a sqldump of it instead. Just...
-  1. Download [this archive](http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2) onto the cubie. 
-  1. Run `bzcat sphider_plus.sql.bz2 | mysql -u rsphider -p=rsphider sphider_plus`
-  1. Navigate to `http://10.0.0.1`, and confirm that the search bars work.
-  1. Delete the archive (if you want). 
+The provisioning process starts a set of rsync jobs to download the portal module content (wikipedia, etc). If you reboot, this may be interrupted and not start again until midnight, when the next time the cron job that starts the rsyncs runs. You can manually resume the process by running the scripts in `/usr/local/tunapanda/data/datasync_rsync/...` manually (as root).
 
+You can also download the module content as a tarball [here](http://geekdome.net/x2go/cubietruck_trusty_edx/portal_modules.tar.bz2) if you prefer. Expand it into `/usr/local/tunapanda/data/portal_modules/`.
 
+The portal modules use a search service called rsphider. This tool is not the easiest to configure, and takes a long time to index everything, so I made a sqldump of it instead. Just...
+
+1. Download [this archive](http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2) onto the cubie
+1. Run `bzcat sphider_plus.sql.bz2 | mysql -u rsphider -p=rsphider sphider_plus`
+1. Navigate to http://10.0.0.1, and confirm that the search bars work
+1. Delete the archive (if you want)
