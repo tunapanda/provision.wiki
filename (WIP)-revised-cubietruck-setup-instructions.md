@@ -1,6 +1,6 @@
-# Initial Setup (without edX)
-Setup will be a bit more convenient, and include the edX LMS and course creation studio (but no pre-installed course) if you follow the ***"(with edX)"*** instructions below. However, they haven't been tested as thoroughly, and the disk image they use might not work. Follow these instructions if you definitely don't need edX, or if the other instructions don't work for you. 
+Setup may be more convenient (no keyboard/monitor needed), and include the edX LMS and course creation studio (but no pre-installed course) if you follow the ***"(with edX)"*** instructions below. However, they haven't been tested as thoroughly, and the disk image they use might not even work (I don't have access to the hardware I need to test it right now). Follow the ***"(without edX)"*** instructions if you definitely don't need edX, you need to minimize downloads, or the other instructions don't work for you.
 
+# Initial Setup (without edX)
 1. Download a pre-built image of Igor Pecovnik's excellent [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro
   * `wget http://mirror.igorpecovnik.com/Cubietruck_Ubuntu_3.5_trusty_3.4.106.zip`
 1. Unzip the image and write it to your SD card
