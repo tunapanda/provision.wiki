@@ -13,7 +13,7 @@ Setup may be more convenient (no keyboard/monitor needed), and include the edX L
 1. Continue to the **Provisioning** instructions below. 
 
 # Initial Setup (with edX)
-1. Download the x2go initial setup image (which is based on Igor Pecovnik's [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro, customized by adding edX and some basic x2go WAP setup).
+1. Download the x2go initial setup image (which is Igor Pecovnik's [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro, customized by adding edX and some basic x2go WAP setup).
   * `wget http://geekdome.net/x2go/cubietruck_trusty_edx/x2go_edx.img.bz2`
     * This file is hosted on a server in the US. Outside of the US, you may get better performance downloading it 
 from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
