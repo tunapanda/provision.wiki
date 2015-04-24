@@ -44,7 +44,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
   * `cp localconfig.yml.sample localconfig.yml`
   * Edit `localconfig.yml` and do the following in the `vars:` section
     * Set `provision__site` and `provision__locations`, as described in the comments 
-    * Set `edx_portal__enabled: false` 
+    * If you followed the "without edX" instructions above, set `edx_portal__enabled: false` 
 1. Provision your cubietruck!
   * `scripts/bootstrap.sh`
 
