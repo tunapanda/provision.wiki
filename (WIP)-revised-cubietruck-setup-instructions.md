@@ -13,7 +13,7 @@ Setup may be more convenient (no keyboard/monitor needed), and include the edX L
 1. Continue to the **Provisioning** instructions below. 
 
 # Initial Setup (with edX)
-1. Download a compressed disk image of Cubietruck Debian, customized by adding edX and some basic x2go setup.
+1. Download the x2go initial setup image (Igor Pecovnik's excellent [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro, customized by adding edX and some basic x2go WAP setup.
   * `wget ...`  ***TODO:*** *the image is still (very slowly) uploading, so these instructions won't be viable until it finished and I can update them with a real link.* 
 1. Write the image to your SD card
   * bzcat x2go_edx.img.bz2 | dd bs=4096 of=/dev/sdX
@@ -33,16 +33,16 @@ Setup may be more convenient (no keyboard/monitor needed), and include the edX L
   * `pip install 'ansible>1.6'`
 1. Clone the tunapanda provisioning repo
   * `mkdir -p /usr/local/tunapanda`
-  * cd /usr/loca/tunapanda/
+  * `cd /usr/loca/tunapanda/`
   * `git clone https://github.com/tunapanda/provision`
-  * cd provision/
+  * `cd provision/`
 1. Create a custom configuration file
-  * cp localconfig.yml.sample localconfig.yml
+  * `cp localconfig.yml.sample localconfig.yml`
   * Edit `localconfig.yml` and do the following in the `vars:` section
     * Set `provision__site` and `provision__locations`, as described in the comments 
     * Set `edx_portal__enabled: false` 
 1. Provision your cubietruck!
-  * scripts/bootstrap.sh
+  * `scripts/bootstrap.sh`
 
 # Not quite finished yet!!
 When this completes, you should now be able to access the x2go web portal at IP http://10.0.0.1 or http://$instance.$site.x2go.co, based on the settings you put in `localconfig.yml`. If things don't seem to be working, try rebooting. It shouldn't be required, but I've seen instances where it has helped.
