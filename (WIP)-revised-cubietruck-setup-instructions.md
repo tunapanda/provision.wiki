@@ -1,7 +1,7 @@
 Setup may be more convenient (no keyboard/monitor needed), and include the edX LMS and course creation studio (but no pre-installed course) if you follow the ***"(with edX)"*** instructions below. However, they haven't been tested as thoroughly, and the disk image they use might not even work (I don't have access to the hardware I need to test it right now). Follow the ***"(without edX)"*** instructions if you definitely don't need edX, you need to minimize downloads, or the other instructions don't work for you.
 
 # Initial Setup (without edX)
-1. Download a pre-built image of Igor Pecovnik's excellent [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro
+1. Download a pre-built image of Igor Pecovnik's [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro
   * `wget http://mirror.igorpecovnik.com/Cubietruck_Ubuntu_3.5_trusty_3.4.106.zip`
 1. Unzip the image and write it to your SD card
   * `unzip Cubietruck_Ubuntu_3.5_trusty_3.4.106.zip Cubietruck_Ubuntu_3.5_trusty_3.4.106.raw`
@@ -13,7 +13,7 @@ Setup may be more convenient (no keyboard/monitor needed), and include the edX L
 1. Continue to the **Provisioning** instructions below. 
 
 # Initial Setup (with edX)
-1. Download the x2go initial setup image (which is based on Igor Pecovnik's excellent [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro, customized by adding edX and some basic x2go WAP setup).
+1. Download the x2go initial setup image (which is based on Igor Pecovnik's [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/) distro, customized by adding edX and some basic x2go WAP setup).
   * `wget http://geekdome.net/x2go/cubietruck_trusty_edx/x2go_edx.img.bz2`
     * This file is hosted on a server in the US. Outside of the US, you may get better performance downloading it 
 from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
