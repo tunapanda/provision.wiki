@@ -18,7 +18,7 @@ Setup may be more convenient (no keyboard/monitor needed), and include the edX L
     * This file is hosted on a server in the US. Outside of the US, you may get better performance downloading it 
 from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
 1. Write the image to your SD card
-  * bzcat x2go_edx.img.bz2 | dd bs=4096 of=/dev/sdX
+  * `bzcat x2go_edx.img.bz2 | dd bs=4096 of=/dev/sdX`
     * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure.
 1. If possible, plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
 1. Boot the cubietruck from the SD card. 
