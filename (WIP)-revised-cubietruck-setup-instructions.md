@@ -19,7 +19,9 @@ Setup may be more convenient (no keyboard/monitor needed), and include the edX L
   * bzcat x2go_edx.img.bz2 | dd bs=4096 of=/dev/sdX
     * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure.
 1. If possible, plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
-1. Boot the cubietruck from the SD card. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot, *but* you don't even need video because...
+1. Boot the cubietruck from the SD card. 
+  * Did it boot successfully? ***Great!*** Please [let me know!](mailto:brad@tunapanda.org) :)
+1. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot, *but* you don't even need video because...
 1. When the cubie finishes booting, you should see a wireless access point called `x2go` appear. 
 1. Connect to the x2go wifi network. This will not give you access to the Internet, but you can...
 1. ssh to `root@10.0.0.1` with the password `x2go`
