@@ -37,7 +37,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
   * `pip install 'ansible>1.6'`
 1. Clone the tunapanda provisioning repo
   * `mkdir -p /usr/local/tunapanda`
-  * `cd /usr/loca/tunapanda/`
+  * `cd /usr/local/tunapanda/`
   * `git clone https://github.com/tunapanda/provision`
   * `cd provision/`
 1. Create a custom configuration file
