@@ -35,7 +35,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. Install some packages you are going to need
   * `apt-get install -y git`
   * `pip install 'ansible>1.6'`
-1. Clone the tunapanda provisioning repo
+1. Clone the tunapanda provisioning repo, if it doesn't already exist
   * `mkdir -p /usr/local/tunapanda`
   * `cd /usr/local/tunapanda/`
   * `git clone https://github.com/tunapanda/provision`
