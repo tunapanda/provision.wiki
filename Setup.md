@@ -16,13 +16,14 @@ There are four ways in which the provisioning system might be used:
 ## Deploying to a vagrant VM:
 
 1. Install [vagrant](https://www.vagrantup.com/) and [virtualbox](https://www.virtualbox.org/)
-1. `git clone --recursive https://github.com/tunapanda/provision`
-  * **Note:** The `--recursive` is essential!
+1. `git clone https://github.com/tunapanda/provision`
 1. `cd provision`
+1. See the **Customization** section below for ways you can fine-tune your install beyond the default setup.
 1. `vagrant up`
 1. To access the system, either:
   * `vagrant ssh` (CLI only, no password required)
   * A new VirtualBox window should appear during deployment. You can log in there with username `teacher` and password `Tunapanda2`. If you installed the GUI (see 'customization' below), you will have full desktop access here. 
+1. See the **Post-deplyment steps**, below.
 
 *An important note about vagrant deployments:*  Normally, the deployment process clones the provision git repo into `/usr/local/tunapanda/provision`. In this case, you've already cloned the repo on your host system, so we can just use that. The `Vagrantfile` that controls the VM's behavior mounts the directory where you cloned the repo on your host as `/usr/local/tunapanda/provision` on the VM. This is why VM-based deployments can be very convenient for development. Just modify stuff in the repo and run `vagrant provision` to apply your changes.
 
@@ -48,10 +49,15 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. Connect to the `x2go` wifi network and ssh to `root@10.0.0.1` with the password `x2go`
 1. Change the root password!
   * `passwd`  
-1. (*Optional*) Move the installation to your cubietruck's SATA drive. We're still testing, but this may improve performance.
-  * `~/nand-sata-install`
-  * Follow the instructions to install to `/dev/sda1`
-  * ***Note:*** Leave the SD card in the cubietruck. The cubie will still need it to boot, even if most data has been moved to the SATA drive. 
+1. (*Optional*) Use your cubietruck's SATA drive. You have two options:
+  * Store just the site data (course content, etc) on the SATA drive. This lets you re-OS and reprovision from scratch if you need to without having to re-download content that probably won't change between provisionings.
+    1. *Be sure you are OK losing all data currently on the drive!*
+    1. sudo mkfs.ext4 -L TUNAPANDA_DATA /dev/sda1
+      * The provisioning script will cause any device with the label `TUNAPANDA_DATA` to be auto-mounted under `/usr/local/tunapanda/data/`.
+  * Store everything possible on the SATA drive. This includes the OS and site data, but not the boot files, so the cubie will still need an SD card to boot from. We're still testing, but this may improve performance.
+  1. `~/nand-sata-install`
+  1. Follow the instructions to install to `/dev/sda1`
+  1. ***Note:*** Leave the SD card in the cubietruck. The cubie will still need it to boot, even if most data has been moved to the SATA drive. 
 1. (*Optional*) Expand the previously-downloaded content (if you downloaded it in the first step).
   1. `mkdir -p /usr/local/tunapanda/data/portal_modules`
   1. `cd /usr/local/tunapanda/data/portal_modules`
@@ -62,20 +68,22 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. Customize your deployment
   1. `cd /usr/local/tunapanda/provision`
   1. `cp localconfig.yml-sample localconfig.yml`
-  1. Edit `localconfig.yml` and at least set the `provision__site` and `provision__instance` vars. If you have limited storage space, you may also wish to include `wikipedia__enabled: false` and/or `kalite__enabled: false`, since kalite and wikipedia require more space than any other component. 
+  1. Edit `localconfig.yml` and at least set the `provision__site` and `provision__instance` vars. 
+    * If you have limited storage space (e.g. no SATA drive), you may also wish to include `wikipedia__enabled: false` and/or `kalite__enabled: false`, since kalite and wikipedia require more space than other services. 
 1. Start the main provisioning
   1. scripts/bootstrap.sh
 1. Go to ***post-deployment steps***.
 
-## Deploying to a commodity PC
-Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
-```
-sudo -i
-cd /tmp
-https://github.com/tunapanda/provision/blob/master/scripts/bootstrap.sh
-bash bootstrap.sh  # add -x if troubleshooting
+## Deploying to a commodity PC 
+***Note:*** These instructions assume a machine already running Ubuntu 14 (other Debian-like distros will probably also work, but have not been tested).
 
-```
+***Really important note:*** Following these instructions will completely reconfigure the system. Don't do this on a personal machine you don't plan to use as a dedicated server. If you're just curious, use the instructions for deploying on a virtual machine instead!
+
+1. cd /tmp
+1. wget https://github.com/tunapanda/provision/blob/master/scripts/bootstrap.sh
+1. sudo bash bootstrap.sh  # add -x if troubleshooting
+
+At this point some basic configuration been done, but mostly we've just set up the `/usr/local/tunapanda/provisioning` directory and created some users. To customize your deployment further, see **Customizing** below.
 
 # Post-deployment steps
 * If provisioning failed, run `scripts/diag.sh`, and email the resulting archive to [brad@tunapanda.org](mailto:brad@tunapanda.org). 
@@ -88,20 +96,39 @@ bash bootstrap.sh  # add -x if troubleshooting
 
 
 # Customizing 
-First, a very brief overview of Ansible, the system we use to configure systems during deployment. You will need to understand at least three concepts: roles, playbooks, and profiles (roles and playbooks are ansible terms, profiles are specific to this provisioning system).
+First, a very brief overview of Ansible, the system we use to configure systems during deployment. You will need to understand at least three concepts: roles, playbooks, and variables.
 
-* A **role** describes how to deploy a specific service or machine type. Most of the roles we use can be found in `playbooks/roles/`. Well-written roles use variables instead of hard-coded values so their behavior can be customized without re-writing the role. Variables can be overridden in...
-* A **playbook** describes a set of roles to load and (optionally) custom values for variables that control what they do. 
+* A **role** describes how to deploy a specific service or machine type. Most of the roles we use can be found in `playbooks/roles/`. 
+* A **playbook** describes which roles to load, among other things. The file matched by `playbooks/*.yml` are all playbooks. By default, when you run `scripts/bootstrap.sh`, it uses `playbooks/main.yml` for deployment instructions.
+* A **variable** is a setting that can control the behavior of roles and playbooks. 
 
+## Simple customization
+If all you need to do is customize which services are installed, how many users are created, the system's hostname, etc, the easiest way to do this is with a `localconfig.yml`. 
+
+1. `cd /usr/local/tunapanda/provision`
+1. `cp localconfig.yml-sample localconfig.yml`
+1. Open `localconfig.yml` in a text editor and make whatever customizations you need. The comments in the file should explain everything, but basically there are two things you can define here:
+  * The `groups:` section lets you select one or more "groups" for your deployment. A group is a convenient collection of playbooks and variables for a particular deployment scenario.
+    * Each group's playbook is in `playbooks/$GROUPNAME.yml`, and its variables are in `playbooks/group_vars/$GROUPNAME`. 
+    * ...so, to get a list of available groups, run `ls playbooks/group_vars/`.
+    * Note that if you are deploying on a cubietruck (or really anything with an ARM architecture), the provisioning system will automatically use the `cubietruck` group by default. 
+  * The `vars:` section lets you override any setting, including the ones set by your selected groups. 
+    * The most common vars to overide are `provision__site` and `provision__instance`, as described in the comments. 
+    * You can also enable or disable any role by setting `$ROLENAME__enabled` (note the two '`_`' characters) to `true` or `false`.
+    * To see all of the variables for a role, look in `playbooks/roles/$ROLENAME/defaults/main.yml`  
+
+You can also create a `localconfig.yml` with all available variables set to their default values like this:
+```
+(echo "---" ; echo "groups: [ default ]"; echo "vars:" ; for r in $(ls playbooks/roles/) ; do echo "" ; echo "  ## $r role" ; cat playbooks/roles/$r/defaults/main.yml | grep -v '^---' | grep -v '^[[:space:]]*$' | sed 's,^,  ,'; done) > localconfig.yml
+```
+
+To apply your changes, run `sudo scripts/bootstrap.sh`
+
+## Advanced customization
+If the file `playbooks/custom.yml` exists, `bootstrap.sh` will use it instead of the default. If you know what you're doing with Ansible, you can use this to create your own custom playbook. 
 Normally, the best profile is automatically chosen based on hardware architecture, etc, but if you want to (and you know what you're doing!), you can fine-tune things with a special profile called `custom`, and the `localconfig.yml` file. Note that this file does not exist by default, but you can create one using `localconfig.yml.sample` as a template, or using the following command, which will create a config file with all available settings set to their default values:
 
-```
-(echo "---" ; echo "groups: [ custom ]"; echo "vars:" ; for r in $(ls playbooks/roles/) ; do echo "" ; echo "  ## $r role" ; cat playbooks/roles/$r/defaults/main.yml | grep -v '^---' | grep -v '^[[:space:]]*$' | sed 's,^,  ,'; done) > localconfig.yml
-```
-
-Almost every role has a variable called `role_name__enabled` (note the double-underscore), which is usually set to `false`. For many customizations you will only need to change these settings, and can ignore the others.
-
-When you've made your changes, simply run `vagrant provision` if you are using vagrant, or run `/usr/local/tunapanda/provision/scripts/bootstrap.sh` on other systems. 
+To apply your changes, run `sudo scripts/bootstrap.sh`
 
 # Creating an ISO
 *Note: this feature hasn't been tested much recently. If you encounter problems, please file an issue with information on how you used it and what went wrong*
