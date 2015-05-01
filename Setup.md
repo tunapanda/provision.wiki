@@ -108,9 +108,10 @@ If all you need to do is customize which services are installed, how many users 
 1. `cd /usr/local/tunapanda/provision`
 1. `cp localconfig.yml-sample localconfig.yml`
 1. Open `localconfig.yml` in a text editor and make whatever customizations you need. The comments in the file should explain everything, but basically there are two things you can define here:
-  * The `groups:` section lets you select one or more "groups" for your deployment. A group is a convenient collection of playbooks and variables for a particular deployment scenario.
-    * Each group's playbook is in `playbooks/$GROUPNAME.yml`, and its variables are in `playbooks/group_vars/$GROUPNAME`. 
-    * ...so, to get a list of available groups, run `ls playbooks/group_vars/`.
+  * The `groups:` section lets you select one or more "groups" for your deployment. A group is a convenient collection of variables, and sometimes custom playbooks, for a particular deployment scenario.
+    * Each group has variables are set `playbooks/group_vars/$GROUPNAME`. 
+      * ...so, to get a list of available groups, run `ls playbooks/group_vars/`.
+    * Groups may also have a custom playbook at `playbooks/$GROUPNAME.yml`. Otherwise, it just loads all roles enabled in the vars file. 
     * Note that if you are deploying on a cubietruck (or really anything with an ARM architecture), the provisioning system will automatically use the `cubietruck` group by default. 
   * The `vars:` section lets you override any setting, including the ones set by your selected groups. 
     * The most common vars to overide are `provision__site` and `provision__instance`, as described in the comments. 
