@@ -27,33 +27,43 @@ There are four ways in which the provisioning system might be used:
 *An important note about vagrant deployments:*  Normally, the deployment process clones the provision git repo into `/usr/local/tunapanda/provision`. In this case, you've already cloned the repo on your host system, so we can just use that. The `Vagrantfile` that controls the VM's behavior mounts the directory where you cloned the repo on your host as `/usr/local/tunapanda/provision` on the VM. This is why VM-based deployments can be very convenient for development. Just modify stuff in the repo and run `vagrant provision` to apply your changes.
 
 ## Deploying to a cubietruck
-edX requires several modifications to work on ARM. Thanks mainly to the hard work of Arturo Samanez, we have a prebuilt image of Lubuntu 13 with edX pre-installed.  You will need to begin by using it to create an SD card from which to boot the cubie. 
+edX requires several modifications to work on ARM. Thanks mainly to the work of Arturo Samanez and Ahmad Draidi, we have a prebuilt image of Ubuntu 14 for ARM (based on Igor Pecovnik's [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/)), with edX pre-installed.  You will need to begin by using it to create an SD card from which to boot the cubie. 
 
-*Note: these instructions require a Linux machine with a micro SD reader.*
-
-1. Determine the device name of your SD card (e.g. `/dev/sdb`). Try `fdisk -l` as root.
-1. `git clone -b edx_Lubuntu-13 https://github.com/iLearner/x2go.git x2go-arm`
-1. `cd x2go-arm`
-1. `python execute sd /dev/DEVICE_FROM_STEP_1`
-  * This will **destroy** any data on the SD card
-1. Boot the cubie from the SD
-  * It should boot directly to a root prompt
-1. Make sure SSH is set up.
-  1. If you do not have a `/etc/ssh/sshd_config` file, run `apt-get install -y openssh-server` to install the ssh sever.
-  1. Check the following settings in `/etc/ssh/sshd_config`:
-    *`PasswordAuthentication` should be `yes`
-    *`PermitRootLogin` should be `yes` 
-  1. If you changed any settings, run `service ssh restart`.
-  1. Once SSH is set up, you can do everything else remotely if that's easier for you. You should be able to log in as root with the password `x2go`. If not, try setting the password while logged in as root locally by running `passwd`.
-1. If your cubietruck has a SATA drive in it, do the following:
-  1. Identify the device name of the disk. 
-    * `fdisk -l` can help with this
-    * On a cubietruck, the hard disk should be `/dev/sda`. 
-  1. **BE SURE YOU GOT THE RIGHT DEVICE NAME!** The next step will destroy everything on it.
-  1. Format the disk and apply a label to identify it:
-    * `mkfs.ext4 -L TUNAPANDA_DATA /dev/sdX`  (replace `X` with the correct device name)
-1. Follow the [Commodity PC instructions](#deploying-to-a-commodity-pc) below to install and run the provisioning system. It will automatically use a cubietruck-specific profile if it detects an ARM architecture
-1. If your cubietruck does not have a SATA drive, you will not have enough space for much content. When you have installed a drive, you can follow [these instructions](https://github.com/tunapanda/provision/wiki/Setting-up-an-external-data-drive) to set it up.
+1. (*Optional*) Normally, after the initial installation, several rsync processes will be spawned to start downloading site content in the background. You can also pre-download this content if it's easier for you to just do a few downloads overnight before you even deploy your cubietruck. Just download these archives and put them on a USB drive or something else you can use to extract them onto the cubietruck later:
+  * [wikipedia](http://geekdome.net/x2go/modules/wikipedia_for_schools.tar.bz2) (4.6G)
+  * [KA-Lite](http://geekdome.net/x2go/modules/kaos-en.tar.bz2) (11G)
+  * [All other modules](http://geekdome.net/x2go/cubietruck_trusty_edx/portal_modules.tar.bz2) (3.3M)
+1. Download the x2go initial setup image
+  * `wget http://geekdome.net/x2go/cubietruck_trusty_edx/x2go_edx.img.bz2`
+    * This file is hosted on a server in the US. Outside of the US, you may get better performance downloading it 
+from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
+1. Write the image to your SD card
+  * `bzcat x2go_edx.img.bz2 | sudo dd bs=4096 of=/dev/sdX`
+    * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure.
+1. Plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
+1. Boot your cubietruck from the SD card. 
+1. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot, *but* you don't even need video because...
+1. When the cubie finishes booting, you should see a wireless access point called `x2go`. 
+1. Connect to the `x2go` wifi network and ssh to `root@10.0.0.1` with the password `x2go`
+1. Change the root password!
+  * `passwd`  
+1. (*Optional*) Move the installation to your cubietruck's SATA drive. We're still testing, but this may improve performance.
+  * `~/nand-sata-install`
+  * Follow the instructions to install to `/dev/sda1`
+1. (*Optional*) Expand the previously-downloaded content.
+  1. `mkdir -p /usr/local/tunapanda/data/portal_modules`
+  1. `cd /usr/local/tunapanda/data/portal_modules`
+  1. Expand the archives downloaded in the first step into this directory
+1. Update the provisioning scripts
+  1. `cd /usr/local/tunapanda/provision`
+  1. `git pull`    ***Important! Don't skip this!***
+1. Customize your deployment
+  1. `cd /usr/local/tunapanda/provision`
+  1. `cp localconfig.yml-sample localconfig.yml`
+  1. Edit `localconfig.yml` and at least set the `provision__site` and `provision__instance` vars. If you have limited storage space, you may also wish to include `wikipedia__enabled: false` and/or `kalite__enabled: false`, since kalite and wikipedia require more space than any other component. 
+1. Start the main provisioning
+  1. scripts/bootstrap.sh
+1. Go to ***post-deployment steps***.
 
 ## Deploying to a commodity PC
 Log in as root (or log in as another user and run `sudo -i`). Just using sudo isn't enough, because the ssh keys Ansible needs are stored in root's homedir. This should be fixed, but it's what we have for now. 
@@ -64,6 +74,16 @@ https://github.com/tunapanda/provision/blob/master/scripts/bootstrap.sh
 bash bootstrap.sh  # add -x if troubleshooting
 
 ```
+
+# Post-deployment steps
+* If provisioning failed, run `scripts/diag.sh`, and email the resulting archive to [brad@tunapanda.org](mailto:brad@tunapanda.org). 
+* If things don't seem to be working after the provisioning process completes, try rebooting the cubietruck.
+  * The provisioning process starts a set of background rsync processes to download files for most of the content modules linked from the main page, but if you reboot they can die and will need to be re-started. You can do this by running `/usr/local/tunapanda/data/cron_datasync/syncscripts.d/*` as root
+* In order for the content modules to be searchable, the database for the web crawler `sphider` must be populated. You can do this by running the following as root on the cubie. 
+  1.  `wget http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2`
+  1. `bzcat sphider_plus.sql.bz2 | mysql sphider_plus` 
+* ***PLEASE REPORT BUGS!***. Email [Brad Smith](mailto:brad@tunapanda.org) with questions and comments.
+
 
 # Customizing 
 First, a very brief overview of Ansible, the system we use to configure systems during deployment. You will need to understand at least three concepts: roles, playbooks, and profiles (roles and playbooks are ansible terms, profiles are specific to this provisioning system).
