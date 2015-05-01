@@ -50,6 +50,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. (*Optional*) Move the installation to your cubietruck's SATA drive. We're still testing, but this may improve performance.
   * `~/nand-sata-install`
   * Follow the instructions to install to `/dev/sda1`
+  * ***Note:*** Leave the SD card in the cubietruck. The cubie will still need it to boot, even if most data has been moved to the SATA drive. 
 1. (*Optional*) Expand the previously-downloaded content.
   1. `mkdir -p /usr/local/tunapanda/data/portal_modules`
   1. `cd /usr/local/tunapanda/data/portal_modules`
