@@ -40,6 +40,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. Write the image to your SD card
   * `bzcat x2go_edx.img.bz2 | sudo dd bs=4096 of=/dev/sdX`
     * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure.
+    * *This step can take 2+ hours to complete!*
 1. Plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
 1. Boot your cubietruck from the SD card. 
 1. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot, *but* you don't even need video because...
