@@ -1,6 +1,4 @@
-# Deployment 
-
-## Overview 
+# Overview 
 There are four ways in which the provisioning system might be used:
 
 * Deploying to a vagrant-based VM
@@ -13,6 +11,15 @@ There are four ways in which the provisioning system might be used:
   * Applies to all of the above methods
   * [bootstrap.sh](https://github.com/usernamenumber/provision/blob/lng/scripts/bootstrap.sh) is run from /etc/rc.local at every boot (but skips most tasks if not net connection is detected)
 
+# If something goes wrong...
+It may seem pessimistic to start the setup instructions with this, but this software is in active development by a very small group of people, and though everything is tested prior to release, bugs may still get through, so here are some tips:
+
+* ***Please report bugs!*** File them as [github issues](https://github.com/tunapanda/provision/issues), and/or ask questions in our [discussion group](https://groups.google.com/forum/#!forum/x2go). 
+* The `scripts/diag.sh` tool produces an archive with useful information about the system. Please consider running this and attaching the results to bug reports.
+* If the provisioning process didn't have an obvious failure, but some services don't seem to be available, try rebooting the cubietruck, *but*, if you do this, note that install may have started a set of background `rsync` processes to download content files, and if you reboot they can die. When the machine comes back up,re-start them by running `/usr/local/tunapanda/data/cron_datasync/syncscripts.d/*` as root.
+
+
+# Deployment Options
 ## Deploying to a vagrant VM:
 
 1. Install [vagrant](https://www.vagrantup.com/) and [virtualbox](https://www.virtualbox.org/)
@@ -86,14 +93,10 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 At this point some basic configuration been done, but mostly we've just set up the `/usr/local/tunapanda/provisioning` directory and created some users. To customize your deployment further, see **Customizing** below.
 
 # Post-deployment steps
-* If provisioning failed, run `scripts/diag.sh`, and email the resulting archive to [brad@tunapanda.org](mailto:brad@tunapanda.org). 
-* If things don't seem to be working after the provisioning process completes, try rebooting the cubietruck.
-  * The provisioning process starts a set of background rsync processes to download files for most of the content modules linked from the main page, but if you reboot they can die and will need to be re-started. You can do this by running `/usr/local/tunapanda/data/cron_datasync/syncscripts.d/*` as root
-* In order for the content modules to be searchable, the database for the web crawler `sphider` must be populated. You can do this by running the following as root on the cubie. 
+## If you installed the `portal` module (included by default in most setups)
+In order for the content modules to be searchable, the database for the web crawler `sphider` must be populated. You can do this by running the following as root on the cubie. 
   1.  `wget http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2`
   1. `bzcat sphider_plus.sql.bz2 | mysql sphider_plus` 
-* ***PLEASE REPORT BUGS!***. Email [Brad Smith](mailto:brad@tunapanda.org) with questions and comments.
-
 
 # Customizing 
 First, a very brief overview of Ansible, the system we use to configure systems during deployment. You will need to understand at least three concepts: roles, playbooks, and variables.
