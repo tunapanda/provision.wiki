@@ -49,7 +49,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. Connect to the `x2go` wifi network and ssh to `root@10.0.0.1` with the password `x2go`
 1. Change the root password!
   * `passwd`  
-1. (*Optional*) Use your cubietruck's SATA drive. You have two options:
+1. (*Optional*) Use your cubietruck's SATA drive, if it has one. You have two options:
   * Store just the site data (course content, etc) on the SATA drive. This lets you re-OS and reprovision from scratch if you need to without having to re-download content that probably won't change between provisionings.
     1. *Be sure you are OK losing all data currently on the drive!*
     1. sudo mkfs.ext4 -L TUNAPANDA_DATA /dev/sda1
@@ -58,6 +58,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
   1. `~/nand-sata-install`
   1. Follow the instructions to install to `/dev/sda1`
   1. ***Note:*** Leave the SD card in the cubietruck. The cubie will still need it to boot, even if most data has been moved to the SATA drive. 
+  1. Reboot, and log in again.
 1. (*Optional*) Expand the previously-downloaded content (if you downloaded it in the first step).
   1. `mkdir -p /usr/local/tunapanda/data/portal_modules`
   1. `cd /usr/local/tunapanda/data/portal_modules`
