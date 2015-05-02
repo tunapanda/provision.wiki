@@ -1,5 +1,5 @@
 ## Write performance (one large file)
-SATA appears to be best for writing large files, then SD, then NAND:
+SATA appears to be best for writing large files, then SD, then NAND (with pretty big differences between each one!):
 ```
 # SATA
 root@testnode:~# time dd if=/dev/zero of=/usr/local/tunapanda/data/1G bs=1G count=1
