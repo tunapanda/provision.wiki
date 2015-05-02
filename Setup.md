@@ -57,14 +57,14 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 1. Change the root password!
   * `passwd`  
 1. (*Optional*) Use your cubietruck's SATA drive, if it has one. You have two options:
+  * *Store everything possible on the SATA drive*. We're still testing, but [it looks like this will improve performance](https://github.com/tunapanda/provision/wiki/Cubietruck-performance-testing-notes), so we recommend it. Note that this moves most of the OS and all of the site data, but the cubie will still need the SD card to boot! 
+    1. `~/nand-sata-install`
+    1. Follow the instructions to install to `/dev/sda1`
+    1. *Leave the SD card in the cubietruck* (the cubie still needs it to boot, even with most of the OS on the SATA drive), reboot, and log in again.
   * *Store just the site data (course content, etc) on the SATA drive*. This lets you re-OS and reprovision from scratch if you need to without having to re-download content that probably won't change between provisionings.
     1. *Be sure you are OK losing all data currently on the drive!*
     1. sudo mkfs.ext4 -L TUNAPANDA_DATA /dev/sda1
       * The provisioning script will cause any device with the label `TUNAPANDA_DATA` to be auto-mounted under `/usr/local/tunapanda/data/`.
-  * *Store everything possible on the SATA drive*. This includes the OS and site data, but not the boot files, so the cubie will still need an SD card to boot from. We're still testing, but this may improve performance.
-    1. `~/nand-sata-install`
-    1. Follow the instructions to install to `/dev/sda1`
-    1. *Leave the SD card in the cubietruck* (the cubie still needs it to boot, even with most of the OS on the SATA drive), reboot, and log in again.
 1. (*Optional*) Expand the previously-downloaded content (if you downloaded it in the first step).
   1. `mkdir -p /usr/local/tunapanda/data/portal_modules`
   1. `cd /usr/local/tunapanda/data/portal_modules`
