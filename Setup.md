@@ -111,15 +111,14 @@ If all you need to do is customize which services are installed, how many users 
 1. `cd /usr/local/tunapanda/provision`
 1. `cp localconfig.yml-sample localconfig.yml`
 1. Open `localconfig.yml` in a text editor and make whatever customizations you need. The comments in the file should explain everything, but basically there are two things you can define here:
-  * The `groups:` section lets you select one or more "groups" for your deployment. A group is a convenient collection of variables, and sometimes custom playbooks, for a particular deployment scenario.
-    * Each group has variables are set `playbooks/group_vars/$GROUPNAME`. 
-      * ...so, to get a list of available groups, run `ls playbooks/group_vars/`.
-    * Groups may also have a custom playbook at `playbooks/$GROUPNAME.yml`. Otherwise, it just loads all roles enabled in the vars file. 
-    * Note that if you are deploying on a cubietruck (or really anything with an ARM architecture), the provisioning system will automatically use the `cubietruck` group by default. 
-  * The `vars:` section lets you override any setting, including the ones set by your selected groups. 
-    * The most common vars to overide are `provision__site` and `provision__instance`, as described in the comments. 
-    * You can also enable or disable any role by setting `$ROLENAME__enabled` (note the two '`_`' characters) to `true` or `false`.
-    * To see all of the variables for a role, look in `playbooks/roles/$ROLENAME/defaults/main.yml`  
+  * The `playbook:` setting lets you specify one of the playbooks in the `playbooks/` directory, or you can leave it set to `default`, and a base system will be provisioned, plus any role enabled in the `vars` section further down.
+  * If you specify an existing playbook, it will perform actions defined in `playbooks/$PLAYBOOK.yml`, modified by  variables read from the following sources, from highest to lowest precedence:
+    1. The `vars` section of your `localconfig.yml`
+    1. `playbooks/group_vars/$PLAYBOOK` (if it exists)
+    1. `playbooks/group_vars/all`
+  * If you're familiar with Ansible, you may also note that it's possible to set vars in the playbook its self, but this doesn't affect things like playbooks loaded with include statments, which many of our playbooks use, so these are typically avoided.
+  * If you are deploying on a cubietruck (or really anything with an ARM architecture), the provisioning system will automatically use the `cubietruck` playbook by default, and if you are deploying with Vagrant it will use the `vm` playbook by default. 
+  * Read the comments in [`localconfig.yml.sample`](https://github.com/tunapanda/provision/blob/master/localconfig.yml.sample) for the rest!  
 
 You can also create a `localconfig.yml` with all available variables set to their default values like this:
 ```
