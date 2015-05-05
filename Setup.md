@@ -60,6 +60,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
     1. `~/nand-sata-install`
     1. Follow the instructions to install to `/dev/sda1`
     1. *Leave the SD card in the cubietruck* (the cubie still needs it to boot, even with most of the OS on the SATA drive), reboot, and log in again.
+    1. Run `byobu-enable`. The provisioning process will cause your ssh connection to disconnect. byobu (similar to Gnu `screen`) will allow the process to continue running, and let you re-connect to it later.
   * *Store just the site data (course content, etc) on the SATA drive*. This lets you re-OS and reprovision from scratch if you need to without having to re-download content that probably won't change between provisionings.
     1. *Be sure you are OK losing all data currently on the drive!*
     1. sudo mkfs.ext4 -L TUNAPANDA_DATA /dev/sda1
@@ -77,7 +78,9 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
   1. Edit `localconfig.yml` and at least set the `provision__site` and `provision__instance` vars. 
     * If you have limited storage space (e.g. no SATA drive), you may also wish to include `wikipedia__enabled: false` and/or `kalite__enabled: false`, since kalite and wikipedia require more space than other services. 
 1. Start the main provisioning
+  1. Run `byobu-enable`. The provisioning process may cause your ssh connection to disconnect. byobu (similar to Gnu `screen`) will allow the process to continue running, and let you re-connect to it later.
   1. scripts/bootstrap.sh
+  1. If your connection drops during the process, it's probably because the `hostapd` WAP service has temporarily gone while it is being (re-)configured. Wait a few minutes, re-connect to the `x2go` wireless network, and ssh in again. If you followed the instruction to run `byobu-enable` above, you should go right back to your old shell where you can continue following ansible's progress.   
 1. Go to ***post-deployment steps***.
 
 ## Deploying to a commodity PC 
