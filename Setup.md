@@ -82,6 +82,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
     * If this does happen, try again periodically, noting that you may need to reconnect to the wireless network, too. 
     * If it looks like it's not coming back, try plugging in a keyboard and mouse.
     * If all else fails, try rebooting and re-running the command in the next step. 
+      * ...and don't forget the ***If something goes wrong...*** section above!
   1. scripts/bootstrap.sh
 1. Go to ***post-deployment steps***.
 
