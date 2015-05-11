@@ -60,7 +60,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
     1. `~/nand-sata-install`
       * There is also currently a `nand-sata-install.sh` file. You can ignore it. 
     1. Follow the instructions to install to `/dev/sda1` ***Do not choose the default of `/dev/nand2`!*** It won't have enough space.
-      * If this fails with a message about the disk not being partitioned, try this: `dd if=/dev/zero of=/dev/sda bs=1M count=1 && parted /dev/sda 'mklabel msdos mkpart primary 1 -1' && partprobe /dev/sda && ~/nand-sata-install`
+      * If this fails with a message about the disk not being partitioned, try this and then re-run `nand-sata-install`: `dd if=/dev/zero of=/dev/sda bs=1M count=1 && parted /dev/sda 'mklabel msdos mkpart primary 1 -1' && partprobe /dev/sda`
     1. *Leave the SD card in the cubietruck* (the cubie still needs it to boot, even with most of the OS on the SATA drive), reboot, and log in again.
   * *Store just the site data (course content, etc) on the SATA drive*. This lets you re-OS and reprovision from scratch if you need to without having to re-download content that probably won't change between provisionings.
     1. *Be sure you are OK losing all data currently on the drive!*
