@@ -41,6 +41,7 @@ edX requires several modifications to work on ARM. Thanks mainly to the work of 
   * [wikipedia](http://geekdome.net/x2go/modules/wikipedia_for_schools.tar.bz2) (4.6G)
   * [KA-Lite](http://geekdome.net/x2go/modules/kaos-en.tar.bz2) (11G)
   * [All other modules](http://geekdome.net/x2go/cubietruck_trusty_edx/portal_modules.tar.bz2) (3.3M)
+  * [Search database](http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2) (60M)
 1. Download the x2go initial setup image
   * `wget http://geekdome.net/x2go/cubietruck_trusty_edx/x2go_edx.img.bz2`
     * This file is hosted on a server in the US. Outside of the US, you may get better performance downloading it 
@@ -100,9 +101,10 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
 At this point some basic configuration been done, but mostly we've just set up the `/usr/local/tunapanda/provisioning` directory and created some users. To customize your deployment further, see **Customizing** below.
 
 # Post-deployment steps
-## If you installed the `portal` module (included by default in most setups)
-In order for the content modules to be searchable, the database for the web crawler `sphider` must be populated. You can do this by running the following as root on the cubie. 
+### If you installed the `portal` module (included by default in most setups)
+In order for the content modules to be searchable, the database for the web crawler `sphider` must be populated. You can do this by running the following as root: 
   1.  `wget http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2`
+    * ...unless you pre-downloaded this using the link in the *Deploying to a Cubietruck* instructions!
   1. `bzcat sphider_plus.sql.bz2 | mysql sphider_plus` 
 
 # Customizing 
