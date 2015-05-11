@@ -37,7 +37,7 @@ It may seem pessimistic to start the setup instructions with this, but this soft
 ## Deploying to a cubietruck
 edX requires several modifications to work on ARM. Thanks mainly to the work of [Arturo Samanez](https://github.com/iLearner) and [Ahmad Draidi](https://github.com/ar2000jp), we have a prebuilt image of Ubuntu 14 for ARM (based on Igor Pecovnik's [Cubietruck Ubuntu](https://github.com/igorpecovnik/Cubietruck-Debian/)), with edX pre-installed.  You will need to begin by using it to create an SD card from which to boot the cubie. 
 
-1. (*Optional*) Normally, after the initial installation, several rsync processes will be spawned to start downloading site content in the background. You can also pre-download this content if it's easier for you to just do a few downloads overnight before you even deploy your cubietruck. Just download these archives and put them on a USB drive or something else you can use to extract them onto the cubietruck later:
+1. (*Optional*) Normally, after the initial installation, several rsync processes will be spawned to start downloading site content in the background. You can also pre-download this content if it's easier for you to just do a few downloads overnight before you you begin. Just download these archives and put them on a USB drive or something else you can use to extract them onto the cubietruck later:
   * [wikipedia](http://geekdome.net/x2go/modules/wikipedia_for_schools.tar.bz2) (4.6G)
   * [KA-Lite](http://geekdome.net/x2go/modules/kaos-en.tar.bz2) (11G)
   * [All other modules](http://geekdome.net/x2go/cubietruck_trusty_edx/portal_modules.tar.bz2) (3.3M)
