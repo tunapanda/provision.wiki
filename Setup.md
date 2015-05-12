@@ -67,6 +67,8 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
     1. *Be sure you are OK losing all data currently on the drive!*
     1. sudo mkfs.ext4 -L TUNAPANDA_DATA /dev/sda1
       * The provisioning script will cause any device with the label `TUNAPANDA_DATA` to be auto-mounted under `/usr/local/tunapanda/data/`.
+1. (*Optional*) Set up a swapfile for virtual memory. This is *highly* recommended if you have a SATA drive, but you should probably *not* do it if you only have an SD card. It will use up 4G of disk space, but can greatly improve the performance of big services like edX.
+  1. `/usr/local/tunapanda/provision/scripts/create_swapfile.sh`
 1. (*Optional*) Expand the previously-downloaded content (if you downloaded it in the first step).
   1. `mkdir -p /usr/local/tunapanda/data/portal_modules`
   1. `cd /usr/local/tunapanda/data/portal_modules`
