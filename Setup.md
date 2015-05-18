@@ -78,7 +78,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
   1. `git pull`    ***Important! Don't skip this!***
 1. (optional, unless you have limited storage space) Customize your deployment
   1. `cd /usr/local/tunapanda/provision`
-  1. `cp localconfig.yml-sample localconfig.yml`
+  1. `cp localconfig.yml.defaults localconfig.yml`
   1. Edit `localconfig.yml`. If in doubt, don't change anything, but here are a couple of things you may want to change. For details, see the comments in the file.
     * Set the `provision__instance`, `provision__site`, and `provision__domain` vars to customize the hostname. 
     * If you have limited storage space (e.g. no SATA drive), you should also include `wikipedia__enabled: false` and/or `kalite__enabled: false`, since kalite and wikipedia require more space than other services. 
@@ -88,7 +88,7 @@ from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/
     * If it looks like it's not coming back, try plugging in a keyboard and mouse.
     * If all else fails, try rebooting and re-running the command in the next step. 
       * ...and don't forget the ***If something goes wrong...*** section above!
-  1. scripts/bootstrap.sh
+  1. /usr/local/tunapanda/provision/scripts/bootstrap.sh
 1. Go to ***post-deployment steps***.
 
 ## Deploying to a commodity PC 
