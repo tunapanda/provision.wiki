@@ -48,7 +48,7 @@ edX requires several modifications to work on ARM. Thanks mainly to the work of 
 from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
 1. Write the image to your SD card
   * `bzcat x2go_edx.img.bz2 | sudo dd bs=512 of=/dev/sdX`
-    * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure.
+    * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure (Your device might also be located on /dev/mmcblkX).
 1. Plug your cubietruck's wired ethernet adapter into the network so it can access the Internet for installations later. 
 1. Boot your cubietruck from the SD card. 
 1. The initial boot may take a while. It should configure its self to use either VGA or HDMI, whichever is plugged in during the initial boot, *but* you don't even need video because...
