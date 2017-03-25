@@ -42,10 +42,7 @@ edX requires several modifications to work on ARM. Thanks mainly to the work of 
   * [KA-Lite](http://geekdome.net/x2go/modules_compressed/kaos-en.tar.bz2) (11G)
   * [All other modules](http://geekdome.net/x2go/cubietruck_trusty_edx/portal_modules.tar.bz2) (3.3M)
   * [Search database](http://geekdome.net/x2go/cubietruck_trusty_edx/sphider_plus.sql.bz2) (60M)
-1. Download the x2go initial setup image
-  * `wget http://geekdome.net/x2go/cubietruck_trusty_edx/x2go_edx.img.bz2`
-    * This file is hosted on a server in the US. Outside of the US, you may get better performance downloading it 
-from Google [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
+1. Download the x2go initial setup image [here](https://drive.google.com/file/d/0B6qGOy8XCN41SkgxdDVtZVhZQmc/view?usp=sharing).
 1. Write the image to your SD card
   * `bzcat x2go_edx.img.bz2 | sudo dd bs=512 of=/dev/sdX`
     * Replace `X` with your device's letter. Run `dmesg` after inserting the card for hints if you're not sure (Your device might also be located on /dev/mmcblkX).
